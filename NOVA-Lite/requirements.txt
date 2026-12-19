@@ -1,0 +1,11 @@
+# NOVA Lite : aucun paquet pip tiers requis.
+# Obligatoire : macOS, Python 3.9+ avec ssl, sqlite3 et fcntl ; navigateur Web.
+# Vidéo locale : ffmpeg et ffprobe ; récupération et validation MP4 : ffprobe.
+# Suivi navigateur : Google Chrome ; extension NOVA-Suivi-HF facultative
+# pour Wan/SoulX ; autorisations macOS et Chrome selon la fonction utilisée.
+# Modèles locaux : Ollama et un modèle installé, uniquement si choisis.
+# Passerelles : FreeLLMAPI ou OmniRoute à installer séparément, uniquement
+# si choisies. OpenAI direct : accès réseau et clé personnelle, non fournie.
+# Aucune dépendance ni extension n’est installée automatiquement.
+# ./Lancer\ NOVA\ Free.command --check : vérifie sans démarrer.
+# NOVA indique les outils facultatifs absents et propose leurs pages officielles.

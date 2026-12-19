@@ -1,0 +1,103 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NOVA Lite</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head><body>
+<aside id="sidebar" aria-label="Options NOVA">
+<div class="brand"><span class="mark" aria-hidden="true">✦</span><h1>NOVA <small>Lite</small></h1><button id="fold" aria-label="Replier les options" title="Replier les options">«</button></div>
+<div class="options">
+<details id="projectsMenu">
+<summary>Projets</summary>
+<label>Afficher les fils<select id="projectFilter"><option value="all">Tous les projets</option></select></label>
+<form id="projectForm"><label>Nouveau projet<input id="projectTitle" maxlength="80" autocomplete="off"></label>
+<button type="submit">Créer le projet</button></form>
+<button id="projectRemove" type="button" hidden>Supprimer le projet et ses discussions…</button>
+<p id="projectInfo" role="status"></p></details>
+<h2>Discussions</h2>
+<label id="projectMoveRow" hidden>Classer le fil en cours<select id="projectMove"></select></label>
+<div class="threadNav"><button id="newThread" type="button">＋ Nouveau chat</button><button id="archives" type="button">Archives</button></div>
+<ul id="threads" aria-label="Fils de discussion"></ul>
+<button id="moreThreads" type="button" hidden>Autres fils</button>
+<p id="historyInfo" role="status"></p>
+<div class="threadNav"><button id="pinThread" type="button" hidden>Épingler</button><button id="archiveThread" type="button" hidden>Archiver</button><button id="deleteThread" type="button" hidden>Supprimer</button></div>
+<h2>Assistant</h2>
+<details id="connection"><summary>Modèles et clés API</summary>
+<div class="fields"><label>Fournisseur<select id="provider"><option>FreeLLMAPI</option><option>OmniRoute</option><option value="Ollama">Ollama · sur ce Mac</option><option value="OpenAI">OpenAI · direct (facturable)</option></select></label>
+<label>Adresse API<input id="url" type="url" readonly></label>
+<label id="modelRow">Modèle<input id="model" spellcheck="false" autocomplete="off"></label>
+<label id="keyRow"><span id="keyLabel">Clé API</span><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Colle la clé de ce routeur"></label></div>
+<div id="offline" hidden><label>Modèle installé sur ce Mac<select id="installed"></select></label>
+<label>Ajouter un modèle Ollama local<input id="newModel" maxlength="160" placeholder="Ex. gemma3:1b" autocomplete="off"></label>
+<button id="pull" type="button">Télécharger ce modèle…</button>
+<a id="ollamaDownload" href="https://ollama.com/download/mac" target="_blank" rel="noopener noreferrer" hidden>Télécharger Ollama sur le site officiel ↗</a></div>
+<p id="state" role="status"></p>
+<details id="prerequisites"><summary>Dépendances et téléchargements</summary>
+<p id="depsStatus" role="status">Ouvre ce panneau pour vérifier ce Mac.</p>
+<a id="depsFfmpeg" href="https://ffmpeg.org/download.html#build-mac" target="_blank" rel="noopener noreferrer" hidden>Obtenir FFmpeg et ffprobe ↗</a>
+<a id="depsChrome" href="https://www.google.com/chrome/" target="_blank" rel="noopener noreferrer" hidden>Obtenir Google Chrome ↗</a>
+<a id="depsOllama" href="https://ollama.com/download/mac" target="_blank" rel="noopener noreferrer" hidden>Obtenir Ollama ↗</a>
+</details>
+<button id="save">Enregistrer la clé</button>
+<button id="erase">Effacer la clé</button>
+<button id="folder">Ouvrir le dossier des clés</button>
+<button id="check">Revérifier</button>
+<p id="keyHint" class="hint">Clé de session sauf enregistrement explicite sur ce Mac. Un port ouvert ne garantit ni identité ni gratuité. Vérifie le routeur et ses tarifs avant l’envoi.</p>
+</details>
+<details><summary>Relais automatique</summary>
+<label><input id="localRelay" type="checkbox" autocomplete="off"> Autoriser le relais vers Ollama si la passerelle locale tombe en panne</label>
+<p class="hint">FreeLLMAPI Auto : une seule demande de suite si la réponse atteint sa limite.</p>
+</details>
+<details><summary>Note de reprise</summary>
+<p class="hint">Auto peut changer de modèle. La consigne initiale et les échanges récents suivent chaque envoi. Note ici les décisions à conserver. La note et le brouillon restent dans l’onglet. Les messages envoyés et reçus sont enregistrés sur ce Mac.</p>
+<label>Note de reprise<textarea id="brief" maxlength="1600" placeholder="Objectif, étapes terminées, contraintes et prochaine étape…"></textarea></label>
+</details>
+<h2>Studio vidéo</h2>
+<details id="edit"><summary>Montage local · A → B</summary>
+<p>MP4/MOV · 16 Mio et 60 s par plan · sortie 720p dans Films. FFmpeg requis. Montage sur ce Mac, sans compte, sans clé et sans appel à un modèle.</p>
+<label>Plan A <input type="file" id="clipA" accept=".mov,.mp4,.m4v"></label>
+<label>Plan B <input type="file" id="clipB" accept=".mov,.mp4,.m4v"></label>
+<button id="assemble">Monter A puis B</button></details>
+<details id="videoAccounts"><summary>Comptes vidéo</summary>
+<p>Connecte-toi dans Chrome. Garde une seule page du générateur par fenêtre. Association temporaire, sans mot de passe.</p>
+<label>Générateur<select id="accountSource">
+<option value="wan">Hugging Face · Wan</option><option value="kling">Higgsfield · Kling</option>
+<option value="soulx">Hugging Face · SoulX</option><option value="raccord">Hugging Face · Raccord</option>
+</select></label>
+<label>Nom du compte (alias local)<input id="accountAlias" maxlength="28" autocomplete="off" placeholder="Ex. Studio"></label>
+<button id="accountBind" type="button">Associer l’onglet Chrome</button>
+<label>Compte actif<select id="accountCurrent"></select></label>
+<button id="accountForget" type="button" disabled>Retirer ce compte</button>
+<label><span id="backupTitle">Secours du suivi</span><select id="accountBackup"></select></label>
+<p>Le secours change uniquement le suivi avant démarrage. Aucun transfert ni lancement de rendu.</p>
+<p id="accountInfo" role="status"></p></details>
+<details id="delivery"><summary>Suivi et récupération MP4</summary>
+<select id="sourceVideo" aria-label="Source du rendu"><option value="wan">Wan</option><option value="soulx">SoulX</option><option value="kling">Kling · CDN Higgsfield</option><option value="raccord">Wan First/Last</option></select>
+<p class="hint">Dans le chat : /video kling, /video wan ou /video soulx ouvre Chrome et active la récupération automatique pendant 5 min. Sinon, laisse le lien vide pour un rendu déjà en cours.</p>
+<input type="password" id="resultLink" placeholder="Lien direct MP4 facultatif" autocomplete="off">
+<button id="collectVideo">Suivre et récupérer sans générer</button>
+<button id="stopVideo" type="button" disabled>Arrêter le suivi</button>
+<button id="forgetVideo" type="button">Oublier le suivi en attente</button>
+<p id="deliveryInfo" role="status"></p></details>
+<h2>Application</h2>
+<div class="updates"><span id="release" role="status">Vérification des mises à jour…</span>
+<button id="refresh" type="button">Mises à jour</button>
+<a id="download" hidden target="_blank" rel="noopener noreferrer">Télécharger ↗</a></div>
+</div></aside>
+<main>
+<header><button id="expand" aria-controls="sidebar" aria-label="Afficher les options" hidden>☰ Options</button>
+<button id="engine" aria-controls="connection">FreeLLMAPI</button><button id="reset">Effacer le chat</button></header>
+<div id="welcome"><span class="mark" aria-hidden="true">✦</span><h2>Bonjour, que fait-on aujourd’hui ?</h2><p>Écris un message ou ouvre un outil.</p>
+<div><button data-panel="connection">Choisir un modèle</button><button data-panel="edit">Monter une vidéo</button><button data-panel="delivery">Suivre un rendu</button></div></div>
+<div id="videoRecovery" role="status" hidden></div>
+<button type="button" id="olderMessages" hidden>↑ Charger les messages précédents</button>
+<section id="chat" aria-live="polite" aria-label="Messages de cette discussion"></section>
+<button id="resume" hidden>Reprendre le travail</button>
+<form id="sendform"><label for="message" class="sr">Ton message</label><div class="compose">
+<div id="pasteDraft" hidden><span id="pasteSize"></span><button type="button" id="dropPaste">Retirer</button></div>
+<textarea id="message" rows="1" maxlength="6000" placeholder="Écris ton message…"></textarea></div><button id="send">Envoyer</button></form>
+<p id="status" role="status">Prêt.</p></main>
+<dialog id="sessionChoice">
+<form method="dialog">
+<strong id="quotaTitle"></strong>
+<label>Session Chrome déjà connectée<select id="nextSession"></select></label>
+<p>Vérifie ton identité dans Chrome. Aucun rendu ne sera lancé.</p>
+<button value="cancel" autofocus>Annuler</button>
+<button value="activate">Activer cet onglet Chrome</button>
+</form></dialog>
+</body></html>

@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "NOVA · Suivi Wan et SoulX",
+  "version": "1.2.0",
+  "permissions": ["storage"],
+  "background": {"service_worker": "profile.js"},
+  "description": "Observe uniquement les sorties vidéo des deux Spaces intégrés dans Hugging Face.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space/*",
+        "https://soul-ailab-soulx-flashhead.hf.space/*"
+      ],
+      "all_frames": true,
+      "js": ["frame.js"]
+    }
+  ]
+}
